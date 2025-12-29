@@ -1,41 +1,41 @@
 @startuml
-class Book {
-  -title: str
-  -author: str
-  -category: str
-  -is_available: bool
+class Livre {
+  -titre: str
+  -auteur: str
+  -categorie: str
+  -est_disponible: bool
   +__str__()
 }
 
-class User {
-  -name: str
-  -loans: list
+class Utilisateur {
+  -nom: str
+  -emprunts: list
   +__str__()
 }
 
-class Loan {
-  -book: Book
-  -user: User
+class Emprunt {
+  -livre: Livre
+  -utilisateur: Utilisateur
   -date: datetime
-  +return_book()
+  +retourner_livre()
   +__str__()
 }
 
-class Library {
-  -books: list
-  -users: list
-  -loans: list
-  +add_book(title, author, category)
-  +remove_book(title)
-  +add_user(name)
-  +borrow_book(title, user_name)
-  +return_book(title, user_name)
-  +show_status()
+class Bibliotheque {
+  -livres: list
+  -utilisateurs: list
+  -emprunts: list
+  +ajouter_livre(titre, auteur, categorie)
+  +supprimer_livre(titre)
+  +ajouter_utilisateur(nom)
+  +emprunter_livre(titre, nom_utilisateur)
+  +retourner_livre(titre, nom_utilisateur)
+  +afficher_statut()
 }
 
-Library "1" *-- "*" Book
-Library "1" *-- "*" User
-Library "1" *-- "*" Loan
-User "1" *-- "*" Loan
-Book "1" *-- "*" Loan
+Bibliotheque "1" *-- "*" Livre
+Bibliotheque "1" *-- "*" Utilisateur
+Bibliotheque "1" *-- "*" Emprunt
+Utilisateur "1" *-- "*" Emprunt
+Livre "1" *-- "*" Emprunt
 @enduml
